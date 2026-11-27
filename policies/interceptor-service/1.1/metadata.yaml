@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "Transformation"
+  ],
+  "description": "Invokes a user-defined HTTP interceptor service in the request and/or response phase. The interceptor can mutate headers, body, path, route to a dynamic endpoint, or short-circuit the chain with a direct response.",
+  "displayName": "Interceptor Service",
+  "isLatest": true,
+  "name": "interceptor-service",
+  "provider": "Choreo Labs",
+  "version": "1.1"
+}

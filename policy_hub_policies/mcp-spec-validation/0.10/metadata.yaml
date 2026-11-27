@@ -1,0 +1,12 @@
+{
+  "categories": [
+    "MCP",
+    "Security"
+  ],
+  "description": "Validates incoming MCP requests for conformance with the MCP specification applicable to the declared protocol version.",
+  "displayName": "MCP Spec Validation",
+  "isLatest": true,
+  "name": "mcp-spec-validation",
+  "provider": "Choreo Labs",
+  "version": "0.10"
+}

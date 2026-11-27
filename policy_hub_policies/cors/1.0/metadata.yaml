@@ -1,0 +1,13 @@
+{
+  "categories": [
+    "Security",
+    "AI",
+    "MCP"
+  ],
+  "description": "Cross-Origin Resource Sharing (CORS) policy that handles preflight requests and adds\nappropriate CORS headers to responses. Enables controlled access to resources from different\norigins by configuring allowed origins, methods, headers, and credentials.",
+  "displayName": "CORS",
+  "isLatest": true,
+  "name": "cors",
+  "provider": "Choreo Labs",
+  "version": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Calculates the monetary cost of LLM API calls made to Azure OpenAI Service and Azure AI Foundry at response time and stores the result in SharedContext for use by downstream policies. Model resolution and pricing lookup run automatically once an Azure provider template, modelMappings and a pricing file are configured.",
+  "displayName": "Azure LLM Cost",
+  "isLatest": true,
+  "name": "azure-llm-cost",
+  "provider": "Choreo Labs",
+  "version": "1.0"
+}

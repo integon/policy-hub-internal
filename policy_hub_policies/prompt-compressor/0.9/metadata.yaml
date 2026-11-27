@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Compresses selected prompt text in JSON request bodies before upstream LLM calls.\nSupports JSONPath targeting, ordered rule-based compression thresholds, and selective compression tags for compressing only specific prompt regions.",
+  "displayName": "Prompt Compressor",
+  "isLatest": true,
+  "name": "prompt-compressor",
+  "provider": "Choreo Labs",
+  "version": "0.9"
+}

@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy-hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: policy-hub
+  template:
+    metadata:
+      labels:
+        app: policy-hub
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      serviceAccount: policy-sa
+      initContainers:
+        - name: policy-import
+          image: docker.io/alpine/k8s:1.34.13
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+
+              # import wso2 policy hub policies from cm policy-hub-policies
+              kubectl get cm policy-hub-policies -o json |
+              jq -r '.binaryData["policies.tar"]' |
+              base64 -d > /tmp/policies.tar
+
+              ls -la /tmp/policies.tar
+
+              tar -xf /tmp/policies.tar -C /policies
+
+              # import custom policies
+
+
+          volumeMounts:
+            - name: policies
+              mountPath: /policies
+
+      containers:
+        - name: policy-hub
+          image: ghcr.io/integon/policy-hub:0.0.1
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: POLICY_HUB_ADDR
+              value: ":8080"
+            - name: POLICY_HUB_DATA_DIR
+              value: /policies
+            - name: POLICY_HUB_ALLOWED_ORIGINS
+              value: "https://apim.integon.ch"
+          volumeMounts:
+            - name: policies
+              mountPath: /policies
+      volumes:
+        - name: policies
+          emptyDir: {}

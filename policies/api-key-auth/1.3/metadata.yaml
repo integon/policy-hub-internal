@@ -1,0 +1,14 @@
+{
+  "categories": [
+    "Security",
+    "AI",
+    "WebSub",
+    "WebBroker"
+  ],
+  "description": "Implements API Key Authentication to protect APIs with pre-shared API keys.\nValidates API keys from request headers against a configured\nlist of valid keys and sets authentication metadata in the request context.",
+  "displayName": "API Key Auth",
+  "isLatest": true,
+  "name": "api-key-auth",
+  "provider": "Choreo Labs",
+  "version": "1.3"
+}

@@ -1,0 +1,12 @@
+{
+  "categories": [
+    "AI",
+    "LLM Transformation"
+  ],
+  "description": "Adapts OpenAI Chat Completions requests for Mistral-compatible upstreams by resolving the model payload-first, stripping OpenAI fields Mistral rejects, and rewriting the request path. Mistral already emits OpenAI-shaped responses, so responses are normalised and passed back in OpenAI shape. Supports both routed (multi-provider) and unconditional (single-provider) execution modes.",
+  "displayName": "OpenAI to Mistral Transformer",
+  "isLatest": true,
+  "name": "openai-to-mistral-transformer",
+  "provider": "Choreo Labs",
+  "version": "0.10"
+}

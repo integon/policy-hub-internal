@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Dynamically modifies the prompt by applying custom decorations using a configured strategy.\nOnly processes request body.",
+  "displayName": "Prompt Decorator",
+  "isLatest": true,
+  "name": "prompt-decorator",
+  "provider": "Choreo Labs",
+  "version": "1.1"
+}

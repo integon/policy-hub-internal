@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Dynamically modifies the prompt by applying custom templates using a configured strategy.\nOnly processes request body.",
+  "displayName": "Prompt Template",
+  "isLatest": true,
+  "name": "prompt-template",
+  "provider": "Choreo Labs",
+  "version": "1.1"
+}

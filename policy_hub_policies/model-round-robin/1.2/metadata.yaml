@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Implements round-robin load balancing for AI models. Distributes requests evenly\nacross multiple configured AI models in a cyclic manner, ensuring equal request\nallocation over time and preventing overloading of any single model.",
+  "displayName": "Model Round Robin",
+  "isLatest": true,
+  "name": "model-round-robin",
+  "provider": "Choreo Labs",
+  "version": "1.2"
+}

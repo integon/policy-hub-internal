@@ -1,0 +1,12 @@
+{
+  "categories": [
+    "Security",
+    "AI"
+  ],
+  "description": "Validates opaque OAuth 2.0 access tokens via RFC 7662 token introspection.\nSystem-level configuration holds introspection providers, gateway client authentication, and caching behavior.\nUser-level configuration holds per-route assertions (selected issuers, audiences, scopes, claims and mappings).",
+  "displayName": "Opaque Token Auth",
+  "isLatest": true,
+  "name": "opaque-token-auth",
+  "provider": "Choreo Labs",
+  "version": "1.1"
+}

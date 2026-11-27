@@ -1,0 +1,14 @@
+{
+  "categories": [
+    "Security",
+    "AI",
+    "WebSub",
+    "WebBroker"
+  ],
+  "description": "Validates JWT access tokens included in API requests. The gateway verifies the token's signature, expiry, issuer, audience, scopes, and required claims.",
+  "displayName": "JWT Auth",
+  "isLatest": true,
+  "name": "jwt-auth",
+  "provider": "Choreo Labs",
+  "version": "1.7"
+}
