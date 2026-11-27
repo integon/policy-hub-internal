@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "custom"
+    ],
+    "description": "foo",
+    "displayName": "prime-sign",
+    "isLatest": true,
+    "name": "prime-sign",
+    "provider": "integon",
+    "version": "1.0"
+}

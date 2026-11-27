@@ -1,0 +1,17 @@
+name: prime-sign
+displayName: Primesign Signature
+version: v1.0.0
+description: |
+  Integrates with the Primesign SignatureService SOAP API.
+  Transforms incoming JSON signature requests into SOAP 1.1 XML,
+  forwards them to the Primesign backend, and converts SOAP responses
+  into JSON. Supports SOAP fault handling and MTOM responses.
+
+parameters:
+  type: object
+  properties: {}
+  required: []
+
+systemParameters:
+  type: object
+  properties: {}

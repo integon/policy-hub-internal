@@ -195,7 +195,7 @@ func (r *FilesystemRepository) GetDefinition(name, version string) ([]byte, erro
 }
 
 func readMetadata(root, name, version string) (Metadata, error) {
-	path := filepath.Join(root, name, version, "metadata.yaml")
+	path := filepath.Join(root, name, version, "metadata.json")
 
 	content, err := os.ReadFile(path)
 	if err != nil {
