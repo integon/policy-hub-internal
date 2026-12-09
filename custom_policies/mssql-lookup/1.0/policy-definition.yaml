@@ -1,0 +1,79 @@
+name: mssql-lookup
+displayName: MSSQL-DB-Lookup
+version: v1.0.0
+description: |
+  Perform a MSSQL database lookup using a value extracted from the request JSON.
+  The lookup result is written back into the request JSON before forwarding it upstream.
+
+parameters:
+  type: object
+  properties:
+    payloadLookupKey:
+      type: string
+      x-wso2-policy-advanced-param: false
+      description: Dot-separated JSON path to extract the lookup key from.
+      minLength: 1
+      maxLength: 256
+
+    payloadLookupWritePath:
+      type: string
+      x-wso2-policy-advanced-param: false
+      description: Dot-separated JSON path where the lookup result is written.
+      minLength: 1
+      maxLength: 256
+
+    dbHost:
+      type: string
+      x-wso2-policy-advanced-param: true
+      description: Hostname of the MSSQL Server.
+      minLength: 1
+      maxLength: 256
+
+    dbPort:
+      type: integer
+      x-wso2-policy-advanced-param: true
+      description: Port of the MSSQL Server.
+      default: 1433
+      minimum: 1
+      maximum: 65535
+
+    dbName:
+      type: string
+      x-wso2-policy-advanced-param: true
+      description: Name of the database for the lookup query.
+      minLength: 1
+      maxLength: 256
+
+    dbUsernameEnv:
+      type: string
+      x-wso2-policy-advanced-param: true
+      description: Name of the environment variable containing the database username. Must be injected into the gateway runtime.
+      minLength: 1
+      maxLength: 256
+
+    dbPasswordEnv:
+      type: string
+      x-wso2-policy-advanced-param: true
+      description: Name of the environment variable containing the database password. Must be injected into the gateway runtime.
+      minLength: 1
+      maxLength: 256
+
+    dbLookupQuery:
+      type: string
+      x-wso2-policy-advanced-param: true
+      description: SQL query returning exactly one column and at most one record. Use exactly one %s placeholder for the lookup value.
+      minLength: 1
+      maxLength: 2048
+
+  required:
+    - payloadLookupKey
+    - payloadLookupWritePath
+    - dbHost
+    - dbPort
+    - dbName
+    - dbUsernameEnv
+    - dbPasswordEnv
+    - dbLookupQuery
+systemParameters:
+  type: object
+  properties: {}

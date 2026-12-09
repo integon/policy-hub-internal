@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "custom"
+    ],
+    "description": "XSLT Transform Policy",
+    "displayName": "xslt-transform",
+    "isLatest": true,
+    "name": "xslt-transform",
+    "provider": "integon",
+    "version": "1.0"
+}

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"archive/tar"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -57,7 +56,6 @@ func main() {
 	}
 	endpoint := flag.String("endpoint", defaultEndpoint, "Source Policy Hub base URL")
 	outDir := flag.String("out", "deploy/kubernetes/policies-imported", "Directory for generated ConfigMap YAML files")
-	configMapOut := flag.String("configmap-out", "deploy/kubernetes/policy-hub-policies.yaml", "Generated ConfigMap YAML")
 	pageSize := flag.Int("page-size", 100, "Number of policies to request per page (1-1000)")
 	flag.Parse()
 
@@ -76,18 +74,6 @@ func main() {
 		fatalf("import failed: %v", err)
 	}
 
-	archive, err := createTarArchive(*outDir)
-	if err != nil {
-		fatalf("create archive: %v", err)
-	}
-
-	fmt.Printf("Created TAR archive: %d bytes\n", len(archive))
-
-	err = createConfigMap(
-		archive,
-		"policy-hub-policies",
-		*configMapOut,
-	)
 }
 
 func downloadPolicies(ctx context.Context, client *http.Client, endpoint string, outDir string, pageSize int) error {
@@ -272,108 +258,6 @@ func validVersion(version string) bool {
 		}
 	}
 	return true
-}
-
-func createTarArchive(sourceDir string) ([]byte, error) {
-	var buf bytes.Buffer
-
-	tw := tar.NewWriter(&buf)
-	defer tw.Close()
-
-	err := filepath.WalkDir(sourceDir, func(path string, d os.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-
-		if path == sourceDir {
-			return nil
-		}
-
-		info, err := d.Info()
-		if err != nil {
-			return err
-		}
-
-		// Reject symbolic links and other non-regular files.
-		if !info.IsDir() && !info.Mode().IsRegular() {
-			return fmt.Errorf("unsupported file type: %s", path)
-		}
-
-		relPath, err := filepath.Rel(sourceDir, path)
-		if err != nil {
-			return err
-		}
-
-		header, err := tar.FileInfoHeader(info, "")
-		if err != nil {
-			return err
-		}
-
-		header.Name = filepath.ToSlash(relPath)
-
-		if err := tw.WriteHeader(header); err != nil {
-			return err
-		}
-
-		if info.IsDir() {
-			return nil
-		}
-
-		file, err := os.Open(path)
-		if err != nil {
-			return err
-		}
-
-		_, copyErr := io.Copy(tw, file)
-		closeErr := file.Close()
-
-		if copyErr != nil {
-			return copyErr
-		}
-
-		return closeErr
-	})
-
-	if err != nil {
-		return nil, fmt.Errorf("create tar archive: %w", err)
-	}
-
-	if err := tw.Close(); err != nil {
-		return nil, fmt.Errorf("close tar archive: %w", err)
-	}
-
-	return buf.Bytes(), nil
-}
-
-func createConfigMap(archive []byte, name, output string) error {
-	if len(archive) > maxConfigMapSize {
-		return fmt.Errorf("tar archive exceeds ConfigMap limit: %d bytes", len(archive))
-	}
-
-	cm := configMap{
-		APIVersion: "v1",
-		Kind:       "ConfigMap",
-		Metadata: configMapMetadata{
-			Name: name,
-			Labels: map[string]string{
-				"policy": "true",
-			},
-		},
-		BinaryData: map[string][]byte{
-			"policies.tar": archive,
-		},
-	}
-
-	data, err := json.MarshalIndent(cm, "", "  ")
-	if err != nil {
-		return fmt.Errorf("marshal ConfigMap: %w", err)
-	}
-
-	if err := os.MkdirAll(filepath.Dir(output), 0755); err != nil {
-		return err
-	}
-
-	return os.WriteFile(output, data, 0644)
 }
 
 func fatalf(format string, args ...any) {

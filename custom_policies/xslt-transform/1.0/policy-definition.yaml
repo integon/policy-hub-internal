@@ -1,0 +1,40 @@
+name: xslt-transform
+displayName: XSLT Transform
+version: v1.0.0
+description: Transforms an XML payload using an XSLT stylesheet.
+
+parameters:
+  type: object
+  properties:
+    request:
+      type: object
+      title: Request Transformation
+      required:
+        - stylesheet
+      properties:
+        stylesheet:
+          type: string
+          title: XSLT Stylesheet
+          description: XSLT stylesheet for transforming the incoming request.
+
+    response:
+      type: object
+      title: Response Transformation
+      required:
+        - stylesheet
+      properties:
+        stylesheet:
+          type: string
+          title: XSLT Stylesheet
+          description: XSLT stylesheet for transforming the outgoing response.
+
+  anyOf:
+    - required:
+        - request
+    - required:
+        - response
+
+systemParameters:
+  type: object
+  properties: {}
+

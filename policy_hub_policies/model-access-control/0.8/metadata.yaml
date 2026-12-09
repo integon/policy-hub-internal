@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "Allows or denies the requested LLM model, reading it where the provider's template says. A denied model is rejected with model_not_found (404 by default), or sent to a fallback model.",
+  "displayName": "Model Access Control",
+  "isLatest": true,
+  "name": "model-access-control",
+  "provider": "Choreo Labs",
+  "version": "0.8"
+}

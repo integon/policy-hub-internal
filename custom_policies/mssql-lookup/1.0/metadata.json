@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "custom"
+    ],
+    "description": "MSSQL DB Lookup",
+    "displayName": "mssql-lookup",
+    "isLatest": true,
+    "name": "mssql-lookup",
+    "provider": "integon",
+    "version": "1.0"
+}

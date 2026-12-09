@@ -1,0 +1,11 @@
+{
+  "categories": [
+    "AI"
+  ],
+  "description": "A specialized rate limiting policy that enforces monetary budget limits on LLM API usage. Reads pre-calculated costs from the llm-cost policy and blocks requests when configured spending budgets are exceeded within the defined time windows.",
+  "displayName": "LLM Cost Based Ratelimit",
+  "isLatest": true,
+  "name": "llm-cost-based-ratelimit",
+  "provider": "Choreo Labs",
+  "version": "1.3"
+}
